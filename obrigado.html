@@ -43,12 +43,13 @@
 
         <!-- BLOCO DA KIWIFY (Gerador de upsell do produto Natal e Ano Novo da Vó, oferta 1BBEKyj, R$ 12,90).
              O script dela procura estes três ids. Ela põe a escolha de parcelas (cartão) ou o código Pix logo antes do botão verde.
-             data-downsell-url: endereço para onde vai quem recusa. Vazio = área de membros. -->
-        <div class="decide" id="kiwify-upsell-1BBEKyj" data-upsell-url="" data-downsell-url="">
+             data-downsell-url: endereço para onde vai quem recusa. Vazio = área de membros.
+             Hoje aponta para o downsell (mesmo caderno por R$ 6,90). É o mesmo que a opção "Oferecer downsell" do Gerador faz. -->
+        <div class="decide" id="kiwify-upsell-1BBEKyj" data-upsell-url="" data-downsell-url="https://adonasebastiana.com.br/oferta-natal.html">
           <p class="aviso">Não consegui abrir essa oferta agora. Fica tranquila: teu caderninho está garantido e o acesso chega no teu e-mail.</p>
           <button class="botao" type="button" id="kiwify-upsell-trigger-1BBEKyj">Sim, quero o caderno de Natal · R$ 12,90</button>
           <p class="paga" data-paga="cima">No cartão, o botão já faz a compra no mesmo cartão do caderninho. No Pix, aparece um código novo de R$ 12,90.</p>
-          <button class="recusa" type="button" id="kiwify-upsell-cancel-trigger-1BBEKyj">Não quero o caderno de Natal. Ir pro meu caderninho</button>
+          <button class="recusa" type="button" id="kiwify-upsell-cancel-trigger-1BBEKyj">Não quero o caderno de Natal</button>
           <!-- só aparece depois que a Kiwify troca os botões pelo código Pix: é a saída de quem desistiu de pagar -->
           <button class="recusa" type="button" data-sair hidden>Mudei de ideia. Ir pro meu caderninho</button>
         </div>
@@ -117,7 +118,7 @@
           <div class="plano__acoes">
             <button class="botao" type="button" data-aceitar>Sim, quero o caderno de Natal</button>
             <p class="paga" data-paga="baixo">No cartão, o botão já faz a compra no mesmo cartão do caderninho. No Pix, aparece um código novo de R$ 12,90.</p>
-            <button class="recusa" type="button" data-recusar>Não quero o caderno de Natal. Ir pro meu caderninho</button>
+            <button class="recusa" type="button" data-recusar>Não quero o caderno de Natal</button>
           </div>
         </div>
       </div>
@@ -146,7 +147,7 @@ var MEMBROS = "https://dashboard.kiwify.com.br/student/password/";   // mesmo de
 function cada(lista, fn) { for (var i = 0; i < lista.length; i++) fn(lista[i], i); }
 var q = {};
 try { new URLSearchParams(location.search).forEach(function (valor, chave) { q[chave] = valor; }); } catch (e) {}
-var senha = q.code_senha && q.code_senha !== "undefined" ? q.code_senha : "";
+var senha = q.code_senha && q.code_senha !== "undefined" && q.code_senha !== "null" ? q.code_senha : "";
 var pix = q.payment_type === "pix" || q.payment_type === "automaticpix";
 function irProCaderninho() { if (senha) location.href = MEMBROS + encodeURIComponent(senha); }
 function temOutraOferta() { return !!decide.getAttribute("data-downsell-url"); }

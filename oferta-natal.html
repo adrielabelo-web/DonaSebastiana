@@ -128,7 +128,7 @@ var MEMBROS = "https://dashboard.kiwify.com.br/student/password/";   // mesmo de
 function cada(lista, fn) { for (var i = 0; i < lista.length; i++) fn(lista[i], i); }
 var q = {};
 try { new URLSearchParams(location.search).forEach(function (valor, chave) { q[chave] = valor; }); } catch (e) {}
-var senha = q.code_senha && q.code_senha !== "undefined" ? q.code_senha : "";
+var senha = q.code_senha && q.code_senha !== "undefined" && q.code_senha !== "null" ? q.code_senha : "";
 var pix = q.payment_type === "pix" || q.payment_type === "automaticpix";
 function irProCaderninho() { if (senha) location.href = MEMBROS + encodeURIComponent(senha); }
 function temOutraOferta() { return !!decide.getAttribute("data-downsell-url"); }
