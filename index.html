@@ -362,7 +362,7 @@
 "use strict";
 var CHECKOUT = { caderninho: "https://pay.kiwify.com.br/kX2Z2YT" };
 var REDES = { instagram: "", facebook: "", tiktok: "" };
-var PASSAR = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck"];
+var PASSAR = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck", "fbclid"];
 var doc = document.documentElement;
 doc.classList.add("js");
 function comOrigem(url) {
@@ -378,14 +378,21 @@ function ir() { if (feito) return; feito = true; fn(); }
 if (document.readyState === "complete") ir();
 else { window.addEventListener("load", ir); setTimeout(ir, 4000); }
 }
+var CHAVE_CLIQUE = "ds_clique_comprar";
+var jaContou = false;
+try { jaContou = sessionStorage.getItem(CHAVE_CLIQUE) === "1"; } catch (e) {}
+function contarClique(id, pos) {
+if (jaContou || typeof window.fbq !== "function") return;
+jaContou = true;
+try { sessionStorage.setItem(CHAVE_CLIQUE, "1"); } catch (e) {}
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({ event: "clique_comprar", produto: id, posicao: pos });
+window.fbq("trackCustom", "CliqueComprar", { content_name: id, posicao: pos });
+}
 document.querySelectorAll("[data-produto]").forEach(function (a) {
 var id = a.getAttribute("data-produto"), link = CHECKOUT[id];
 if (link) { a.href = comOrigem(link); a.target = "_blank"; a.rel = "noopener"; }
-a.addEventListener("click", function () {
-window.dataLayer = window.dataLayer || [];
-window.dataLayer.push({ event: "begin_checkout", produto: id, posicao: a.getAttribute("data-pos") || "" });
-if (typeof window.fbq === "function") window.fbq("track", "InitiateCheckout", { content_name: id });
-});
+a.addEventListener("click", function () { contarClique(id, a.getAttribute("data-pos") || ""); });
 });
 document.querySelectorAll("[data-rede]").forEach(function (a) {
 var url = REDES[a.getAttribute("data-rede")];

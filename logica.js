@@ -9,8 +9,9 @@
   // Endereço dos perfis. Enquanto estiver vazio, o botão daquela rede não aparece.
   var REDES = { instagram: "", facebook: "", tiktok: "" };
 
-  // parâmetros de campanha que seguem junto para o checkout
-  var PASSAR = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck"];
+  // Parâmetros de campanha que seguem junto para o checkout. O fbclid é o identificador do clique no anúncio:
+  // com ele no link, os eventos do checkout saem ligados ao anúncio mesmo se o script da Utmify atrasar ou falhar.
+  var PASSAR = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck", "fbclid"];
   var doc = document.documentElement;
   doc.classList.add("js");
 
@@ -30,15 +31,26 @@
     else { window.addEventListener("load", ir); setTimeout(ir, 4000); }
   }
 
-  // botões de compra
+  // Botões de compra.
+  // O toque vai para o Pixel como evento próprio, CliqueComprar, com a posição do botão, e conta uma vez por visita.
+  // O InitiateCheckout NÃO sai daqui: quem dispara é a Kiwify, quando o checkout abre de verdade. Se o site
+  // disparasse também, cada pessoa contaria duas vezes no Gerenciador de Anúncios.
+  var CHAVE_CLIQUE = "ds_clique_comprar";
+  var jaContou = false;
+  try { jaContou = sessionStorage.getItem(CHAVE_CLIQUE) === "1"; } catch (e) {}
+  function contarClique(id, pos) {
+    // sem o Pixel na página (primeiro segundo da visita) não marca nada: o próximo toque ainda conta
+    if (jaContou || typeof window.fbq !== "function") return;
+    jaContou = true;
+    try { sessionStorage.setItem(CHAVE_CLIQUE, "1"); } catch (e) {}
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "clique_comprar", produto: id, posicao: pos });
+    window.fbq("trackCustom", "CliqueComprar", { content_name: id, posicao: pos });
+  }
   document.querySelectorAll("[data-produto]").forEach(function (a) {
     var id = a.getAttribute("data-produto"), link = CHECKOUT[id];
     if (link) { a.href = comOrigem(link); a.target = "_blank"; a.rel = "noopener"; }
-    a.addEventListener("click", function () {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: "begin_checkout", produto: id, posicao: a.getAttribute("data-pos") || "" });
-      if (typeof window.fbq === "function") window.fbq("track", "InitiateCheckout", { content_name: id });
-    });
+    a.addEventListener("click", function () { contarClique(id, a.getAttribute("data-pos") || ""); });
   });
 
   // links das redes
