@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dona Sebastiana</title>
+  <!--
+    APOIO DO PIXEL PARA AS PÁGINAS DE OFERTA (upsell-geladinhos.html e downsell-geladinhos.html).
+    Esta página não é para ser aberta por ninguém: ela roda dentro de um quadro invisível nas páginas de oferta.
+
+    Por que existe: o endereço das páginas de oferta carrega a chave da compra da pessoa (token e code_senha).
+    O Pixel manda pra Meta o endereço de onde ele roda. Rodando aqui, ele só enxerga este endereço, que é limpo.
+    É o mesmo cuidado que a Kiwify tem no checkout dela (o Pixel roda em pixels.kiwify.com.br, num quadro).
+
+    Atenção a um detalhe do Pixel: dentro de um quadro, se ele souber o endereço da página de cima (a "referência"),
+    é ESSE endereço que ele manda. Por isso a página de oferta cria o quadro com referrerpolicy="no-referrer".
+    Como segunda trava, se mesmo assim a chave da compra aparecer na referência (navegador muito antigo),
+    o Pixel nem é ligado aqui.
+
+    O que sai daqui: só os eventos personalizados da lista abaixo. Sem PageView, sem Purchase e sem InitiateCheckout
+    (a compra chega à Meta pela Kiwify). Os recursos automáticos do Pixel ficam desligados nesta página.
+    O miolo do Pixel é o padrão da Meta, o mesmo do index.html.
+  -->
+  <script>
+  var SEGURO = !/[?&](token|code_senha)=/.test(document.referrer || '');
+  if (SEGURO) {
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set', 'autoConfig', false, '2441209990034645');
+  fbq('init', '2441209990034645');
+  }
+
+  var EVENTOS = {
+    UpsellGeladinhosView: 1, UpsellGeladinhosAceite: 1, UpsellGeladinhosRecusa: 1,
+    DownsellGeladinhosView: 1, DownsellGeladinhosAceite: 1, DownsellGeladinhosRecusa: 1
+  };
+  // chamada pela página de oferta, que é do mesmo site. Nome fora da lista não sai.
+  window.enviarEvento = function (nome) {
+    if (SEGURO && EVENTOS[nome] === 1) fbq('trackCustom', nome);
+  };
+  // avisa a página de oferta que já dá para mandar evento (ela guarda os que chegaram antes)
+  try { if (window.parent !== window && typeof window.parent.pixelOfertasPronto === 'function') window.parent.pixelOfertasPronto(); } catch (e) {}
+  </script>
+</head>
+<body></body>
+</html>
