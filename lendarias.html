@@ -16,6 +16,7 @@
   <meta property="og:image" content="https://adonasebastiana.com.br/assets/img/lendarias-v2/lend2-og.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/img/lendarias-v2/lend2-capa-vsl.webp" as="image" fetchpriority="high">
   <link rel="preload" href="fonts/nunito-sans-pt.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/alegreya-800.woff2" as="font" type="font/woff2" crossorigin>
   <!--
@@ -118,6 +119,33 @@
     <section class="abre" aria-labelledby="titulo-abre">
       <div class="caixa">
         <p class="chamada">O lendário caderninho da vó Sebastiana</p>
+        <h1 id="titulo-abre"><mark>As 1000 receitas de vó</mark> que o tempo <em>quase levou</em></h1>
+
+        <!-- Vídeo da Marieta e da vó (65 s), no ar desde 11/12/2026. Original: Downloads\VSL_Matriz_2_Caderninho_Lendario_v2_4K.mp4.
+             Capa pré-carregada; a prévia muda (14 s, 0,3 MB) começa sozinha; o vídeo completo (5 MB) só é baixado no toque.
+             NÃO usar vsl-v2.mp4 (é o da página do caderninho). O botão de compra não tem atraso: aparece desde o início. -->
+        <div class="video" data-video>
+          <video data-filme src="assets/video/lend2-vsl.mp4" poster="assets/img/lendarias-v2/lend2-capa-vsl.webp" width="720" height="1280" playsinline preload="none" aria-label="A Marieta e a Dona Sebastiana contam a história das 1000 receitas"></video>
+          <video class="video__previa" data-previa="assets/video/lend2-vsl-previa.mp4" width="360" height="640" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+          <button class="video__tocar" type="button" data-tocar>
+            <span class="video__estado video__estado--inicio"><span class="video__seta" aria-hidden="true"></span><span class="video__rotulo">Aperta aqui e ouve a história</span></span>
+            <span class="video__estado video__estado--mudo"><span class="video__seta video__seta--pulsa" aria-hidden="true"></span><span class="video__rotulo video__rotulo--pilula">Tá sem som. Aperta pra ouvir a história</span></span>
+            <span class="video__estado video__estado--espera"><span class="video__rotulo video__rotulo--pilula">Já vai começar...</span></span>
+          </button>
+        </div>
+
+        <a class="botao botao--grande" href="https://pay.kiwify.com.br/pbLo32J" data-produto="lendarias" data-pos="abre"><span class="brilho" aria-hidden="true"></span>Quero as 1000 receitas · R$ 19,90</a>
+        <p class="centavos">Dá <mark class="m-amarelo">menos de 2 centavos</mark> por receita.</p>
+        <ul class="selos">
+          <li>Chega na hora, no teu e-mail</li>
+          <li>Lê no celular</li>
+          <li>Paga uma vez só</li>
+        </ul>
+
+        <!-- Desde 11/12/2026 o resumo e as etiquetas ficam DEPOIS do vídeo e do botão: assim o vídeo aparece na primeira tela do celular. -->
+        <div class="cartao cartao--destaque abre__resumo">
+          <p>A filha foi atrás das <mark class="m-amarelo">receitas antigas do Brasil</mark>. A mãe <mark class="m-rosa">conferiu uma por uma</mark>. Viraram mil, com <strong>a medida certinha e o segredo de cada uma</strong>.</p>
+        </div>
         <ul class="selos-topo">
           <li>1000 receitas numeradas</li>
           <li>4 tomos</li>
@@ -125,34 +153,6 @@
           <li>Do Sul ao Norte</li>
           <li>Conferidas pela vó</li>
         </ul>
-        <h1 id="titulo-abre"><mark>As 1000 receitas de vó</mark> que o tempo <em>quase levou</em></h1>
-
-        <div class="cartao cartao--destaque abre__resumo">
-          <p>A filha foi atrás das <mark class="m-amarelo">receitas antigas do Brasil</mark>. A mãe <mark class="m-rosa">conferiu uma por uma</mark>. Viraram mil, com <strong>a medida certinha e o segredo de cada uma</strong>.</p>
-        </div>
-
-        <!-- Vídeo: LUGAR RESERVADO. NÃO usar vsl-v2.mp4. Quando o vídeo novo chegar, este bloco é trocado pelo componente
-             de verdade, o mesmo do index.html, com o convite "Aperta aqui e ouve a história":
-               <div class="video" data-video>
-                 <video data-filme src="assets/video/lend2-vsl.mp4" poster="assets/img/lendarias-v2/lend2-capa-vsl.webp" width="720" height="1280" playsinline preload="none" aria-label="A Marieta e a Dona Sebastiana contam a história das 1000 receitas"></video>
-                 <video class="video__previa" data-previa="assets/video/lend2-vsl-previa.mp4" width="540" height="960" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
-                 <button class="video__tocar" type="button" data-tocar>
-                   <span class="video__estado video__estado--inicio"><span class="video__seta" aria-hidden="true"></span><span class="video__rotulo">Aperta aqui e ouve a história</span></span>
-                   <span class="video__estado video__estado--mudo"><span class="video__seta video__seta--pulsa" aria-hidden="true"></span><span class="video__rotulo video__rotulo--pilula">Tá sem som. Aperta pra ouvir a história</span></span>
-                   <span class="video__estado video__estado--espera"><span class="video__rotulo video__rotulo--pilula">Já vai começar...</span></span>
-                 </button>
-               </div>
-             O botão de compra não tem atraso: aparece desde o início.
-             Publicada em 10/12/2026 SEM vídeo, a pedido do dono (a VSL chega depois): aqui não aparece nada, e o botão
-             logo abaixo sobe para a primeira tela. Quando o vídeo chegar, o componente acima entra exatamente neste ponto. -->
-
-        <ul class="selos">
-          <li>Chega na hora, no teu e-mail</li>
-          <li>Lê no celular</li>
-          <li>Paga uma vez só</li>
-        </ul>
-        <a class="botao botao--grande" href="https://pay.kiwify.com.br/pbLo32J" data-produto="lendarias" data-pos="abre"><span class="brilho" aria-hidden="true"></span>Quero as 1000 receitas · R$ 19,90</a>
-        <p class="centavos">Dá <mark class="m-amarelo">menos de 2 centavos</mark> por receita.</p>
 
         <!-- 5.3 · Frase de transição (no bilhete da foto) -->
         <figure class="abre__foto abre__foto--larga">
@@ -173,7 +173,7 @@
           <img src="assets/img/lendarias-v2/lend2-resgate-600.webp" srcset="assets/img/lendarias-v2/lend2-resgate-600.webp 600w, assets/img/lendarias-v2/lend2-resgate-1200.webp 1200w" sizes="(min-width: 640px) 584px, calc(100vw - 52px)" width="1200" height="800" alt="Marieta sentada na ilha da cozinha, com o notebook, cercada de cadernos antigos e folhas soltas, com um prato fumegando ao lado" loading="lazy" decoding="async">
         </figure>
         <div class="cartao carta">
-          <p>Mais de 100 mil pessoas acompanham a cozinha da minha mãe. Um dia eu pensei nas outras vós: as receitas delas também estavam indo embora, sem ninguém anotar.</p>
+          <p>Mais de 110 mil pessoas acompanham a cozinha da minha mãe. Um dia eu pensei nas outras vós: as receitas delas também estavam indo embora, sem ninguém anotar.</p>
           <p>Fui atrás, do Sul ao Norte. Procurei as antigas, de família, e juntei com as da minha mãe.</p>
           <p>Ela conferiu a medida e escreveu o segredo de cada uma. <span class="grifo">Viraram mil.</span></p>
           <p class="carta__assina carta__assina--filha">Marieta, filha da Dona Sebastiana</p>
@@ -192,7 +192,7 @@
       <div class="caixa">
         <h2 id="titulo-antes">Muito antes da internet, alguém escreveu isso à mão</h2>
         <div class="prosa">
-          <p>Antes de existir televisão e rádio, as nossas bisavós já faziam essas receitas. Anotavam em caderno, em folha de papel de pão, até em pano, pra receita chegar em quem vinha depois.</p>
+          <p>Antes de existir rádio e televisão, as nossas bisavós já faziam essas receitas. Anotavam em caderno, em folha de papel de pão, até em pano, pra receita chegar em quem vinha depois.</p>
           <p>Chegou até a gente. E a gente, com tudo na palma da mão, quase deixou perder.</p>
           <p><strong>Esse caderno existe pra isso não acontecer.</strong></p>
         </div>
