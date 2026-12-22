@@ -208,6 +208,34 @@
     window.addEventListener("resize", function () { medir(); ressincronizar = true; });
   });
 
+  // Faixa de fotos do fechamento: duas fileiras que andam em sentidos opostos (a animação é do CSS).
+  // Aqui são feitas as cópias que fecham a volta, só quando a pessoa chega perto: as fotos ficam no fim da página
+  // e não podem disputar rede com o topo. A faixa só anda enquanto aparece na tela.
+  // Sem JavaScript ou com "menos movimento" ligado, as fileiras ficam paradas.
+  document.querySelectorAll("[data-sabores]").forEach(function (fx) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+    fx.classList.add("sabores--fora");
+    // As cópias só são feitas perto da hora: uma <img> copiada começa a baixar na mesma hora, mesmo com loading="lazy".
+    var perto = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      perto.disconnect();
+      Array.prototype.forEach.call(fx.querySelectorAll(".sabores__fila"), function (fila) {
+        Array.prototype.slice.call(fila.children).forEach(function (im) {
+          im.loading = "eager";
+          var cp = im.cloneNode(true);
+          cp.setAttribute("aria-hidden", "true");
+          fila.appendChild(cp);
+        });
+      });
+      fx.classList.add("sabores--anda");
+    }, { rootMargin: "1000px 0px" });
+    perto.observe(fx);
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) fx.classList.remove("sabores--fora"); else fx.classList.add("sabores--fora");
+    }).observe(fx);
+  });
+
   // ano do rodapé
   var ano = document.querySelector("[data-ano]");
   if (ano) ano.textContent = new Date().getFullYear();
