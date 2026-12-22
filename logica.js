@@ -138,6 +138,76 @@
     })();
   });
 
+  // Depoimentos: a faixa passa sozinha pra esquerda, devagar e sem fim. Encostou o dedo (ou o mouse), para;
+  // soltou, espera um pouco e volta a andar de onde a pessoa deixou. Só anda quando está na tela.
+  // Quem pediu menos movimento no celular só arrasta com o dedo. Sem JavaScript, é uma fileira que arrasta.
+  document.querySelectorAll("[data-carrossel]").forEach(function (jan) {
+    var trilho = jan.querySelector("[data-trilho]");
+    if (!trilho || !trilho.children.length) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window) || !window.requestAnimationFrame) return;
+    var VEL = 32; // pixels por segundo
+    var originais = Array.prototype.slice.call(trilho.children);
+    var jogo = 0, pos = 0, ultimo = 0, rodando = false, visivel = false;
+    var segura = false, ateQuando = 0, ressincronizar = false;
+    function copiar() {
+      var c = 0;
+      // copia a fileira até sobrar uma volta inteira além da largura da tela
+      while (c < 6 && trilho.scrollWidth < 2 * (originais[originais.length - 1].offsetLeft + originais[originais.length - 1].offsetWidth) + jan.clientWidth) {
+        originais.forEach(function (el) {
+          var cp = el.cloneNode(true);
+          cp.setAttribute("aria-hidden", "true");
+          trilho.appendChild(cp);
+        });
+        c++;
+      }
+    }
+    function medir() {
+      var prox = trilho.children[originais.length];
+      jogo = prox ? prox.offsetLeft - originais[0].offsetLeft : 0;
+    }
+    // fotos do carrossel (poucos KB): já busca agora. Com "lazy", o Safari só busca quando a foto entra de lado
+    // e ela apareceria vazia por um instante. As cópias herdam isso.
+    Array.prototype.forEach.call(trilho.querySelectorAll("img"), function (im) { im.loading = "eager"; });
+    copiar();
+    medir();
+    if (!jogo) return;
+    function quadro(t) {
+      if (!rodando) return;
+      var dt = ultimo ? Math.min(t - ultimo, 64) : 16;
+      ultimo = t;
+      if (!segura && Date.now() >= ateQuando) {
+        if (ressincronizar) { pos = jan.scrollLeft; ressincronizar = false; }
+        pos += VEL * dt / 1000;
+        if (pos >= jogo) pos -= jogo;
+        jan.scrollLeft = pos;
+      }
+      requestAnimationFrame(quadro);
+    }
+    function ligar() {
+      if (rodando || !visivel || document.hidden) return;
+      rodando = true; ultimo = 0; ressincronizar = true;
+      requestAnimationFrame(quadro);
+    }
+    function desligar() { rodando = false; }
+    function parar() { segura = true; }
+    function soltar(espera) { segura = false; ateQuando = Date.now() + espera; ressincronizar = true; }
+    jan.addEventListener("touchstart", parar, { passive: true });
+    jan.addEventListener("touchend", function () { soltar(2500); }, { passive: true });
+    jan.addEventListener("touchcancel", function () { soltar(2500); }, { passive: true });
+    jan.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") parar(); });
+    jan.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") soltar(600); });
+    jan.addEventListener("wheel", function () { ateQuando = Date.now() + 2500; ressincronizar = true; }, { passive: true });
+    jan.addEventListener("focusin", parar);
+    jan.addEventListener("focusout", function () { soltar(600); });
+    new IntersectionObserver(function (es) {
+      visivel = es[0].isIntersecting;
+      if (visivel) ligar(); else desligar();
+    }).observe(jan);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) desligar(); else ligar(); });
+    window.addEventListener("resize", function () { medir(); ressincronizar = true; });
+  });
+
   // ano do rodapé
   var ano = document.querySelector("[data-ano]");
   if (ano) ano.textContent = new Date().getFullYear();

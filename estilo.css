@@ -224,6 +224,25 @@ mark { background: linear-gradient(transparent 52%, var(--marca-texto) 52%); col
 .gente p { font-size: 1.05rem; line-height: 1.4; }
 .redes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
+/* ── 4b · Depoimentos: faixa que passa sozinha pra esquerda (logica.js) e também arrasta com o dedo ── */
+.depo { padding-bottom: 40px; }
+.depo__janela { margin-top: 24px; padding-block: 4px 18px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; outline-offset: -3px; }
+.depo__janela::-webkit-scrollbar { display: none; }
+.depo__trilho { display: flex; gap: 16px; width: max-content; padding-inline: var(--margem); }
+.depo__item { flex: none; display: flex; width: min(84vw, 330px); }
+.zap { display: grid; align-content: start; gap: 10px; width: 100%; margin: 0; padding: 14px 14px 18px; background: #EFE7DD; border-radius: 22px; box-shadow: 0 6px 0 var(--ouro); }
+.zap__topo { display: flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 900; color: #1D5B36; }
+.zap__topo::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #25A55A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M4 5.5C4 4.1 5.1 3 6.5 3h11C18.9 3 20 4.1 20 5.5v8c0 1.4-1.1 2.5-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16H6.5A2.5 2.5 0 0 1 4 13.5Z'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.zap__balao { position: relative; margin: 0 0 0 8px; padding: 10px 12px 26px; background: #fff; border-radius: 0 14px 14px 14px; box-shadow: 0 1px 1px rgba(0, 0, 0, .13); color: #1B1B1B; font-size: 1.06rem; line-height: 1.45; }
+.zap__balao::before { content: ""; position: absolute; top: 0; left: -8px; border-style: solid; border-width: 0 9px 11px 0; border-color: transparent #fff transparent transparent; }
+.zap__hora { position: absolute; right: 10px; bottom: 6px; font-size: .78rem; color: #667781; }
+.nota { display: grid; align-content: center; justify-items: center; gap: 10px; width: 100%; margin: 0; padding: 22px 18px; background: #fff; border-radius: 22px; box-shadow: 0 6px 0 var(--ouro); text-align: center; }
+.nota__foto { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--creme); }
+.nota__texto { margin: 0; font-family: var(--f-titulo-reto); font-weight: 800; font-size: 1.45rem; line-height: 1.2; color: var(--tinta); }
+.nota__estrelas { color: #F2B705; font-size: 1.5rem; letter-spacing: .12em; line-height: 1; }
+.nota__nome { font-weight: 800; color: var(--tinta-suave); }
+.depo__dica { margin-top: 2px; text-align: center; font-size: 1rem; font-weight: 700; color: var(--tinta-suave); }
+
 /* ── 5 · Oferta ── */
 .plano { position: relative; display: grid; gap: 12px; margin-top: 56px; padding: 122px 20px 26px; background: #FFFBEA; border: 4px solid var(--verde); box-shadow: 0 14px 0 var(--verde-escuro); text-align: center; }
 .plano__capa { position: absolute; top: -56px; left: 50%; width: 96px; margin-left: -48px; border-radius: 4px; transform: rotate(-5deg); box-shadow: 0 14px 22px -10px rgba(0, 0, 0, .6); }
